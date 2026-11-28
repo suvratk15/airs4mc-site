@@ -94,6 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (document.getElementById('p-table')) initParticipants();
+  if (document.getElementById('updates-list')) initUpdatesGallery();
 });
 
 // ---------- Selected participants: table filled from selected-participants.csv ----------
@@ -177,4 +178,122 @@ async function initParticipants() {
   toolbar.hidden = false;
   table.hidden = false;
   search.addEventListener('input', () => render(search.value));
+}
+
+// ---------- Updates & Gallery: filled from updates.csv and gallery.csv ----------
+async function fetchCSV(url) {
+  try {
+    const r = await fetch(url, { cache: 'no-store' });
+    if (!r.ok) return null;
+    const buf = await r.arrayBuffer();
+    let text;
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch (e) { text = new TextDecoder('windows-1252').decode(buf); }
+    return parseCSV(text);
+  } catch (e) { return null; }
+}
+
+function parseDateLoose(str) {
+  str = (str || '').trim();
+  let m;
+  if ((m = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1], +m[2] - 1, +m[3]);
+  if ((m = str.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/))) return new Date(+m[3], +m[2] - 1, +m[1]);   // day first
+  const d = new Date(str);
+  return isNaN(d) ? null : d;
+}
+
+function colIndex(head, names, fallback) {
+  const h = head.map(x => x.toLowerCase().trim());
+  for (const n of names) { const i = h.indexOf(n); if (i >= 0) return i; }
+  return fallback;
+}
+
+function safeLink(url) {
+  url = (url || '').trim();
+  if (!url) return '';
+  if (/^(https?:|mailto:)/i.test(url)) return url;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(url)) return '';          // any other scheme (e.g. javascript:) is ignored
+  return url;                                                // relative link to a file in the repository
+}
+
+async function initUpdatesGallery() {
+  // ---- updates ----
+  const list = document.getElementById('updates-list');
+  const uEmpty = document.getElementById('updates-empty');
+  const urows = await fetchCSV('updates.csv');
+  if (!urows || urows.length < 2) { uEmpty.hidden = false; }
+  else {
+    const head = urows[0];
+    const iD = colIndex(head, ['date'], 0), iT = colIndex(head, ['title'], 1),
+          iX = colIndex(head, ['text', 'description', 'details'], 2), iL = colIndex(head, ['link', 'url'], 3);
+    let items = urows.slice(1).map(r => ({ raw: r[iD] || '', date: parseDateLoose(r[iD]), title: r[iT] || '', text: r[iX] || '', link: safeLink(r[iL]) }))
+                      .filter(it => it.title || it.text);
+    if (items.every(it => it.date)) items.sort((a, b) => b.date - a.date);       // newest first
+    items.forEach(it => {
+      const row = document.createElement('article'); row.className = 'u-row';
+      const d = document.createElement('div'); d.className = 'u-date';
+      d.textContent = it.date ? it.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : it.raw;
+      const body = document.createElement('div');
+      if (it.title) { const h = document.createElement('h3'); h.textContent = it.title; body.appendChild(h); }
+      if (it.text) { const p = document.createElement('p'); p.textContent = it.text; body.appendChild(p); }
+      if (it.link) { const a = document.createElement('a'); a.className = 'text-link'; a.href = it.link; a.textContent = 'Read more →'; if (/^https?:/i.test(it.link)) { a.target = '_blank'; a.rel = 'noopener'; } body.appendChild(a); }
+      row.appendChild(d); row.appendChild(body); list.appendChild(row);
+    });
+    if (!items.length) uEmpty.hidden = false;
+  }
+
+  // ---- gallery ----
+  const grid = document.getElementById('gallery-grid');
+  const gEmpty = document.getElementById('gallery-empty');
+  const grows = await fetchCSV('gallery.csv');
+  const photos = [];
+  if (grows && grows.length > 1) {
+    const head = grows[0];
+    const iF = colIndex(head, ['file', 'filename', 'photo', 'image'], 0), iC = colIndex(head, ['caption', 'description', 'title'], 1);
+    grows.slice(1).forEach(r => {
+      const file = (r[iF] || '').trim();
+      if (!file || /[\\/]/.test(file)) return;
+      photos.push({ file, caption: (r[iC] || '').trim() });
+    });
+  }
+  if (!photos.length) { gEmpty.hidden = false; return; }
+
+  const shown = [];
+  photos.forEach(ph => {
+    const fig = document.createElement('figure');
+    const img = document.createElement('img');
+    img.loading = 'lazy'; img.alt = ph.caption || 'Photo from the school'; img.src = encodeURI(ph.file);
+    img.addEventListener('error', () => fig.remove());                       // wrong file name: skip it quietly
+    fig.appendChild(img);
+    if (ph.caption) { const c = document.createElement('figcaption'); c.textContent = ph.caption; fig.appendChild(c); }
+    fig.tabIndex = 0; fig.setAttribute('role', 'button'); fig.setAttribute('aria-label', 'Open photo: ' + (ph.caption || ph.file));
+    grid.appendChild(fig); shown.push({ ph, fig });
+  });
+
+  // ---- lightbox ----
+  const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  let cur = 0, opener = null;
+  const visible = () => shown.filter(x => x.fig.isConnected);
+  const show = (i) => {
+    const v = visible(); if (!v.length) return;
+    cur = (i + v.length) % v.length;
+    lbImg.src = encodeURI(v[cur].ph.file); lbImg.alt = v[cur].ph.caption || '';
+    lbCap.textContent = v[cur].ph.caption || '';
+  };
+  const open = (fig) => { opener = fig; show(visible().findIndex(x => x.fig === fig)); lb.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('lb-close').focus(); };
+  const close = () => { lb.hidden = true; document.body.style.overflow = ''; lbImg.removeAttribute('src'); if (opener) opener.focus(); };
+  shown.forEach(x => {
+    x.fig.addEventListener('click', () => open(x.fig));
+    x.fig.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(x.fig); } });
+  });
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', () => show(cur - 1));
+  document.getElementById('lb-next').addEventListener('click', () => show(cur + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1);
+  });
 }
