@@ -54,4 +54,89 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     tryNext();
   });
+
+  if (document.getElementById('p-table')) initParticipants();
 });
+
+// ---------- Selected participants: table filled from selected-participants.csv ----------
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const first = text.split(/\r?\n/)[0] || '';
+  // Excel in French/German locales saves with ';' instead of ','
+  const delim = [',', ';', '\t'].map(d => [d, first.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; }
+      else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === delim) { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); cell = '';
+      if (row.some(x => x.trim() !== '')) rows.push(row);
+      row = [];
+    } else cell += c;
+  }
+  row.push(cell);
+  if (row.some(x => x.trim() !== '')) rows.push(row);
+  return rows.map(r => r.map(x => x.trim()));
+}
+
+async function initParticipants() {
+  const toolbar = document.getElementById('p-toolbar');
+  const table = document.getElementById('p-table');
+  const empty = document.getElementById('p-empty');
+  const countEl = document.getElementById('p-count');
+  const search = document.getElementById('p-search');
+  const pdf = document.getElementById('p-pdf');
+  let hasPdf = false, rows = [];
+
+  try { const r = await fetch('selected-participants.pdf', { method: 'HEAD' }); hasPdf = r.ok; } catch (e) {}
+  try {
+    const r = await fetch('selected-participants.csv', { cache: 'no-store' });
+    if (r.ok) {
+      const buf = await r.arrayBuffer();
+      let text;
+      try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+      catch (e) { text = new TextDecoder('windows-1252').decode(buf); }   // older Excel "CSV" files
+      rows = parseCSV(text);
+    }
+  } catch (e) {}
+
+  if (hasPdf) pdf.hidden = false;
+  if (rows.length < 2) {
+    if (hasPdf) { toolbar.hidden = false; countEl.textContent = 'The list of selected participants is available as a PDF.'; }
+    else empty.hidden = false;
+    return;
+  }
+
+  const head = rows[0], body = rows.slice(1);
+  const thead = table.tHead, tbody = table.tBodies[0];
+  const trh = document.createElement('tr');
+  ['#'].concat(head).forEach(h => { const th = document.createElement('th'); th.textContent = h; trh.appendChild(th); });
+  thead.appendChild(trh);
+
+  const render = (q) => {
+    tbody.textContent = '';
+    const needle = (q || '').toLowerCase();
+    let shown = 0;
+    body.forEach(r => {
+      if (needle && r.join(' ').toLowerCase().indexOf(needle) === -1) return;
+      shown++;
+      const tr = document.createElement('tr');
+      const n = document.createElement('td'); n.textContent = shown; tr.appendChild(n);
+      head.forEach((_, i) => { const td = document.createElement('td'); td.textContent = r[i] || ''; tr.appendChild(td); });
+      tbody.appendChild(tr);
+    });
+    countEl.textContent = needle
+      ? shown + ' of ' + body.length + ' selected participants'
+      : body.length + ' selected participants';
+  };
+  render('');
+  toolbar.hidden = false;
+  table.hidden = false;
+  search.addEventListener('input', () => render(search.value));
+}

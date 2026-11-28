@@ -396,3 +396,36 @@ img:not([src]){ display:none; }
 .member h4{ font-size:19px; color:var(--navy); margin-top:14px; }
 .member .m-aff{ font-size:15px; color:var(--teal-deep); font-weight:600; margin-top:4px; }
 .member .m-loc{ font-size:14px; color:var(--ink-soft); margin-top:2px; }
+
+/* ---------- v4: big, bold sponsor logos ---------- */
+[hidden]{ display:none !important; }
+.logo-row{ display:grid; gap:20px; }
+.logo-row-main{ grid-template-columns:repeat(2, minmax(0, 1fr)); max-width:780px; }
+.logo-row-support{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+@media (max-width:860px){ .logo-row-support{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width:520px){ .logo-row-main, .logo-row-support{ grid-template-columns:1fr; } }
+.logo-item{ width:auto; padding:28px 24px 24px; gap:18px; border-radius:14px; justify-content:space-between; }
+.logo-item .logo-plate{ height:130px; }
+.logo-row-support .logo-plate{ height:104px; }
+.logo-item img{ max-height:100%; max-width:100%; width:auto; height:auto; object-fit:contain; }
+.logo-item span{ font-size:16.5px; font-weight:700; color:var(--navy); line-height:1.35; }
+.logo-plate.no-img::after{ font-size:28px; }
+
+/* ---------- selected participants ---------- */
+.p-toolbar{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+.p-count{ font-weight:700; color:var(--navy); font-size:17px; margin-right:auto; }
+.p-toolbar input{
+  min-width:280px; padding:11px 14px; border-radius:8px; border:1px solid var(--line);
+  font-family:var(--body); font-size:15px; background:#fff; color:var(--ink);
+}
+.table-scroll{ overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.p-table{ width:100%; border-collapse:collapse; font-size:15.5px; }
+.p-table th{
+  background:var(--navy); color:#fff; text-align:left; font-weight:600; padding:13px 16px;
+  white-space:nowrap; position:sticky; top:0;
+}
+.p-table td{ padding:12px 16px; border-bottom:1px solid var(--line); color:var(--ink); vertical-align:top; }
+.p-table tbody tr:nth-child(even){ background:var(--snow); }
+.p-table td:first-child, .p-table th:first-child{ width:56px; color:var(--ink-soft); }
+.p-empty{ text-align:center; padding:48px 28px; max-width:640px; margin:0 auto; }
+@media (max-width:600px){ .p-toolbar input{ min-width:0; width:100%; } }
