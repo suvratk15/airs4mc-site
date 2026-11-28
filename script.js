@@ -1,5 +1,27 @@
 // AIRS4MC shared behaviour: mobile nav, active link, countdown, logo/photo loader
 document.addEventListener('DOMContentLoaded', () => {
+  // ---- Light / dark theme switch (light is the default; the choice is remembered) ----
+  const root = document.documentElement;
+  const sw = document.getElementById('theme-switch');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const applyTheme = (t, save) => {
+    if (t === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    if (sw) {
+      const label = t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      sw.setAttribute('aria-checked', t === 'dark' ? 'true' : 'false');
+      sw.setAttribute('aria-label', label);
+      sw.title = label;
+    }
+    if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#131D23' : '#FFFFFF');
+    if (save) { try { localStorage.setItem('airs4mc-theme', t); } catch (e) {} }
+  };
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  if (sw) sw.addEventListener('click', () => {
+    root.classList.add('theme-anim');
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+    setTimeout(() => root.classList.remove('theme-anim'), 400);
+  });
+
   const toggle = document.querySelector('.nav-toggle');
   const links = document.querySelector('.nav-links');
   if (toggle && links) {
