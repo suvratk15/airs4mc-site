@@ -16,9 +16,9 @@
   --ink-soft:    #4A5A6B;
   --line:        #D8E3EC;
 
-  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
-  --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --display: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", "Source Sans Pro", "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "Source Sans 3", "Source Sans Pro", "Segoe UI", Roboto, Arial, sans-serif;
 
   --container: 1120px;
 }
@@ -111,7 +111,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .nav-cta:hover{ background:#f79a3a !important; }
 
 .nav-toggle{ display:none; background:none; border:none; color:#fff; padding:6px; cursor:pointer; }
-@media (max-width: 880px){
+@media (max-width: 1000px){
   .nav-links{
     position:fixed; top:72px; left:0; right:0; bottom:0;
     background:var(--navy-deep);
@@ -144,7 +144,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .hero-dates b{ color:#fff; font-weight:600; }
 
 .hero h1{
-  color:#fff; font-size:clamp(34px, 5vw, 58px); line-height:1.04; margin-top:16px;
+  color:#fff; font-size:clamp(30px, 3.5vw, 46px); line-height:1.14; margin-top:16px;
 }
 .hero h1 em{ color:var(--ice); font-style:normal; }
 .hero-sub{ color:var(--ice-pale); font-size:17px; max-width:52ch; margin-top:20px; line-height:1.6; }
@@ -369,3 +369,30 @@ section{ padding:88px 0; }
   content:attr(data-name); font-family:var(--display); font-weight:600; font-size:16px; color:var(--navy);
 }
 .logo-item{ width:170px; }
+
+/* ---------- v3 additions ---------- */
+body{ font-size:17px; }
+.eyebrow,.hero-dates,.small-caps,.t-day,.week-tag,.person .role,.t-note,.tbc,.sess span,.brand-text span,.footer-bottom{ font-weight:600; }
+.brand-text span{ letter-spacing:0.06em; }
+.hero h1 em{ display:inline-block; }
+
+/* images resolved by script.js */
+img:not([src]){ display:none; }
+.logo-item{ width:160px; }
+
+/* organizing committee */
+.member-grid{ display:flex; flex-wrap:wrap; justify-content:center; gap:34px 20px; }
+.member{ width:calc((100% - 60px) / 4); }
+@media (max-width:900px){ .member{ width:calc((100% - 20px) / 2); } }
+.member-photo{
+  position:relative; aspect-ratio:1 / 1; border-radius:14px; overflow:hidden;
+  background:#fff; border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+}
+.member-photo img{ width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block; }
+.member-photo.no-img::after{
+  content:attr(data-initials); font-family:var(--display); font-size:46px; font-weight:600; color:var(--navy); opacity:.5;
+}
+.member h4{ font-size:19px; color:var(--navy); margin-top:14px; }
+.member .m-aff{ font-size:15px; color:var(--teal-deep); font-weight:600; margin-top:4px; }
+.member .m-loc{ font-size:14px; color:var(--ink-soft); margin-top:2px; }

@@ -1,4 +1,4 @@
-// AIRS4MC shared behaviour: mobile nav, active link, countdown
+// AIRS4MC shared behaviour: mobile nav, active link, countdown, logo/photo loader
 document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.querySelector('.nav-toggle');
   const links = document.querySelector('.nav-links');
@@ -33,4 +33,25 @@ document.addEventListener('DOMContentLoaded', () => {
     render();
     setInterval(render, 3600000);
   }
+
+  // Logos (logo-*) and committee photos (photo-*): the page looks for a file
+  // with the base name in the repository, trying common image extensions.
+  // If none is found, a text name (logos) or initials (photos) is shown.
+  const LOGO_EXT = ['png', 'jpg', 'jpeg', 'svg', 'webp'];
+  const PHOTO_EXT = ['jpg', 'jpeg', 'png', 'webp'];
+  document.querySelectorAll('img[data-base]').forEach(img => {
+    const base = img.dataset.base;
+    const exts = base.indexOf('photo-') === 0 ? PHOTO_EXT : LOGO_EXT;
+    const holder = img.parentNode;
+    let i = 0;
+    const tryNext = () => {
+      if (i >= exts.length) { holder.classList.add('no-img'); img.remove(); return; }
+      const url = base + '.' + exts[i++];
+      const probe = new Image();
+      probe.onload = () => { img.src = url; holder.classList.add('has-img'); };
+      probe.onerror = tryNext;
+      probe.src = url;
+    };
+    tryNext();
+  });
 });
