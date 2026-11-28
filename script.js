@@ -55,6 +55,22 @@ document.addEventListener('DOMContentLoaded', () => {
     tryNext();
   });
 
+  // Hero background image (img-hero-terra-modis.*): used only if the file exists
+  const hero = document.querySelector('.hero[data-bg]');
+  if (hero) {
+    const base = hero.dataset.bg, exts = ['jpg', 'jpeg', 'png', 'webp'];
+    let k = 0;
+    const next = () => {
+      if (k >= exts.length) return;
+      const url = base + '.' + exts[k++];
+      const probe = new Image();
+      probe.onload = () => { hero.style.backgroundImage = 'url("' + url + '")'; hero.classList.add('has-bg'); };
+      probe.onerror = next;
+      probe.src = url;
+    };
+    next();
+  }
+
   if (document.getElementById('p-table')) initParticipants();
 });
 
