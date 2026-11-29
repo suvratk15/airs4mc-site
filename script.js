@@ -95,7 +95,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (document.getElementById('p-table')) initParticipants();
   if (document.getElementById('updates-list')) initUpdatesGallery();
-  initKeyDates();
 });
 
 // ---------- Selected participants: table filled from selected-participants.csv ----------
@@ -296,29 +295,5 @@ async function initUpdatesGallery() {
     if (e.key === 'Escape') close();
     else if (e.key === 'ArrowLeft') show(cur - 1);
     else if (e.key === 'ArrowRight') show(cur + 1);
-  });
-}
-
-// ---------- Important dates: marks each milestone as completed / next / in progress / to be announced ----------
-function initKeyDates() {
-  const rows = Array.prototype.slice.call(document.querySelectorAll('.d-row'));
-  if (!rows.length) return;
-  const now = Date.now();
-  const at = (iso, endOfDay) => {
-    const p = iso.split('-').map(Number);
-    return endOfDay ? new Date(p[0], p[1] - 1, p[2], 23, 59, 59).getTime() : new Date(p[0], p[1] - 1, p[2], 0, 0, 0).getTime();
-  };
-  const chip = (row, text) => {
-    const c = document.createElement('span'); c.className = 'd-chip'; c.textContent = text;
-    row.querySelector('.d-date').appendChild(c);
-  };
-  let nextDone = false;
-  rows.forEach(row => {
-    const st = row.dataset.start;
-    if (!st) { row.classList.add('tbd'); chip(row, 'To be announced'); return; }
-    const start = at(st, false), end = at(row.dataset.end || st, true);
-    if (now > end) { row.classList.add('past'); chip(row, 'Completed'); }
-    else if (now >= start) { row.classList.add('live'); chip(row, 'In progress'); }
-    else if (!nextDone) { row.classList.add('next'); chip(row, 'Next'); nextDone = true; }
   });
 }
