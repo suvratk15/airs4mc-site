@@ -9,23 +9,23 @@
    Type: Source Serif 4 (headings) + Source Sans 3 (text)
    ============================================================ */
 :root{
-  --graphite:      #1C2A31;   /* dark base, text on light */
-  --graphite-deep: #131D23;   /* header, footer, hero overlay */
+  --graphite:      #0E2733;   /* headings (deep ink) */
+  --graphite-deep: #0A1C26;
   --glacier:       #A9C4D2;   /* accents on dark */
-  --firn:          #DCE7EC;   /* light text on dark, soft fills */
-  --steel:         #2A5D78;   /* links, labels on light */
-  --steel-deep:    #1F4A61;
+  --firn:          #D6ECF2;   /* soft icy fills */
+  --steel:         #0F6073;   /* glacial-lake turquoise: links, labels */
+  --steel-deep:    #0D5263;
   --ember:         #B24A2B;   /* call-to-action accent */
   --ember-hover:   #C85C3A;
   --moraine:       #7A5C3E;   /* warm secondary */
-  --loess:         #EDF2F6;   /* alternate band (cool pale blue-grey) */
+  --loess:         #E6F3F7;   /* alternate band (pale ice) */
   --snow:          #FFFFFF;   /* page background */
   --paper:         #FFFFFF;
-  --ink:           #101D26;
-  --ink-soft:      #36434D;
-  --line:          #D1DAE1;
-  --zebra:         #F2F6F9;
-  --card-shadow:   0 1px 2px rgba(16,36,48,0.06), 0 6px 16px -8px rgba(16,36,48,0.14);
+  --ink:           #0E1E27;
+  --ink-soft:      #32444E;
+  --line:          #C6DEE6;
+  --zebra:         #EFF8FA;
+  --card-shadow:   0 1px 2px rgba(10,60,80,0.07), 0 8px 18px -8px rgba(10,60,80,0.16);
 
   --display: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
   --body: "Source Sans 3", "Source Sans Pro", "Segoe UI", Roboto, Arial, sans-serif;
@@ -36,72 +36,86 @@
 /* ============================================================
    THEMES  — light is the default; dark is switched on with
    <html data-theme="dark"> (the header switch does this).
-   Only the "chrome" (header, hero, page headers, sponsor band,
-   footer) changes; the content palette above stays the same.
+   LIGHT = "glacier ice": white, pale ice-cyan and turquoise, no dark surfaces.
+   DARK  = the slate / graphite design.
    ============================================================ */
 :root{
   --header-bg: rgba(255,255,255,0.97);
-  --header-border: #CBD6DE;
-  --chrome-text: #101D26;
-  --chrome-soft: #2B3842;
-  --chrome-accent: #1F4A61;
-  --nav-link: #1B2A33;
-  --nav-hover-bg: rgba(42,93,120,0.10);
-  --nav-active-bg: rgba(42,93,120,0.16);
-  --nav-hover-text: #101D26;
-  --nav-active-text: #101D26;
-  --brand-text: #101D26;
-  --brand-sub: #2A5D78;
+  --header-border: #BFDDE6;
+  --chrome-text: #0E1E27;
+  --chrome-soft: #26414D;
+  --chrome-accent: #0D5263;
+  --nav-link: #1B2D38;
+  --nav-hover-bg: rgba(18,104,124,0.10);
+  --nav-active-bg: rgba(18,104,124,0.16);
+  --nav-hover-text: #0E1E27;
+  --nav-active-text: #0E1E27;
+  --brand-text: #0E1E27;
+  --brand-sub: #0F6073;
   --mobile-menu-bg: #FFFFFF;
-  --mobile-link-border: #E7E2D7;
-  --toggle-color: #1C2A31;
+  --mobile-link-border: #DCEBF0;
+  --toggle-color: #0E1E27;
 
-  --hero-base: linear-gradient(135deg, #1F5675 0%, #0F3248 100%);
-  --hero-overlay: linear-gradient(90deg, rgba(9,40,60,0.94) 0%, rgba(12,48,70,0.84) 50%, rgba(14,56,80,0.46) 100%), linear-gradient(0deg, rgba(8,34,50,0.56) 0%, rgba(8,34,50,0) 34%);
-  --hero-title: #FFFFFF;
-  --hero-em: #BFE3F3;
-  --hero-sub: #E6F0F6;
-  --hero-dates: #BFE3F3;
-  --hero-dates-strong: #FFFFFF;
-  --hero-eyebrow: #BFE3F3;
-  --ghost-color: #FFFFFF;
-  --ghost-border: rgba(255,255,255,0.62);
-  --ghost-bg: rgba(255,255,255,0.06);
-  --ghost-hover-bg: rgba(255,255,255,0.15);
-  --credit-bg: rgba(8,34,50,0.68);
-  --credit-text: rgba(255,255,255,0.94);
-  --logo-ring: rgba(226,240,247,0.55);
-  --logo-shadow: 0 28px 64px -18px rgba(0,0,0,0.55), 0 0 0 6px rgba(255,255,255,0.2);
+  /* hero: the photo stays visible under a light ice-blue veil; the text sits on a frosted panel */
+  --hero-cols: 1.32fr 0.68fr;
+  --hero-pad: 56px 0 80px;
+  --hero-min: 0px;
+  --hero-h1: clamp(30px, 3.3vw, 43px);
+  --hero-base: linear-gradient(135deg, #BDE3EE 0%, #E3F2F8 55%, #F4FAFC 100%);
+  --hero-overlay: linear-gradient(135deg, rgba(150,208,226,0.55) 0%, rgba(196,226,242,0.30) 55%, rgba(236,246,252,0.14) 100%);
+  --hero-panel-bg: rgba(255,255,255,0.93);
+  --hero-panel-border: rgba(255,255,255,0.95);
+  --hero-panel-shadow: 0 30px 70px -30px rgba(8,70,92,0.55);
+  --hero-panel-blur: 8px;
+  --hero-title: #0E1E27;
+  --hero-em: #12687C;
+  --hero-sub: #28404C;
+  --hero-dates: #0D5263;
+  --hero-dates-strong: #0E1E27;
+  --hero-eyebrow: #0D5263;
+  --ghost-color: #0D3F4D;
+  --ghost-border: rgba(13,63,77,0.6);
+  --ghost-bg: transparent;
+  --ghost-hover-bg: rgba(18,104,124,0.09);
+  --credit-bg: rgba(255,255,255,0.9);
+  --credit-text: #0E1E27;
+  --logo-ring: rgba(13,82,99,0.5);
+  --logo-shadow: 0 24px 56px -20px rgba(8,70,92,0.5), 0 0 0 6px rgba(255,255,255,0.9);
 
-  --page-hero-grad: linear-gradient(180deg, #D9E6EE 0%, #E7EFF5 100%);
-  --page-hero-border: #C2D1DB;
-  --contour: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='120' viewBox='0 0 480 120' fill='none' stroke='%233F6F86' stroke-opacity='.14'%3E%3Cpath d='M0 15Q60 -5 120 15T240 15T360 15T480 15'/%3E%3Cpath d='M0 45Q60 25 120 45T240 45T360 45T480 45'/%3E%3Cpath d='M0 75Q60 55 120 75T240 75T360 75T480 75'/%3E%3Cpath d='M0 105Q60 85 120 105T240 105T360 105T480 105'/%3E%3C/svg%3E");
-  --contour-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='120' viewBox='0 0 480 120' fill='none' stroke='%233F6F86' stroke-opacity='.09'%3E%3Cpath d='M0 15Q60 -5 120 15T240 15T360 15T480 15'/%3E%3Cpath d='M0 45Q60 25 120 45T240 45T360 45T480 45'/%3E%3Cpath d='M0 75Q60 55 120 75T240 75T360 75T480 75'/%3E%3Cpath d='M0 105Q60 85 120 105T240 105T360 105T480 105'/%3E%3C/svg%3E");
+  --page-hero-grad: linear-gradient(180deg, #CFE8F0 0%, #E4F3F8 100%);
+  --page-hero-border: #B3D6E1;
+  --contour: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='120' viewBox='0 0 480 120' fill='none' stroke='%2312687C' stroke-opacity='.16'%3E%3Cpath d='M0 15Q60 -5 120 15T240 15T360 15T480 15'/%3E%3Cpath d='M0 45Q60 25 120 45T240 45T360 45T480 45'/%3E%3Cpath d='M0 75Q60 55 120 75T240 75T360 75T480 75'/%3E%3Cpath d='M0 105Q60 85 120 105T240 105T360 105T480 105'/%3E%3C/svg%3E");
+  --contour-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='120' viewBox='0 0 480 120' fill='none' stroke='%2312687C' stroke-opacity='.10'%3E%3Cpath d='M0 15Q60 -5 120 15T240 15T360 15T480 15'/%3E%3Cpath d='M0 45Q60 25 120 45T240 45T360 45T480 45'/%3E%3Cpath d='M0 75Q60 55 120 75T240 75T360 75T480 75'/%3E%3Cpath d='M0 105Q60 85 120 105T240 105T360 105T480 105'/%3E%3C/svg%3E");
 
-  --band-sponsors-bg: #E5EDF3;
-  --logo-card-border: #C9D5DD;
-  --divider: rgba(16,29,38,0.16);
+  --band-sponsors-bg: #DDEFF4;
+  --logo-card-border: #B8D8E2;
+  --divider: rgba(14,39,51,0.16);
 
-  /* dark slate footer anchors the page in both themes */
-  --footer-bg: #16222A;
-  --footer-text: #DCE7EC;
-  --footer-heading: #FFFFFF;
-  --footer-link: #DCE7EC;
-  --footer-link-hover: #FFFFFF;
-  --footer-border: rgba(255,255,255,0.1);
-  --footer-muted: rgba(220,231,236,0.68);
+  /* light footer (no dark surfaces in the light theme) */
+  --footer-bg: #D3E9F0;
+  --footer-text: #1F3B47;
+  --footer-heading: #0E1E27;
+  --footer-link: #0D5263;
+  --footer-link-hover: #0E1E27;
+  --footer-border: rgba(14,39,51,0.16);
+  --footer-muted: #3A5260;
 
-  --th-bg: #DCE8EF;
-  --th-text: #101D26;
-  --th-border: #1F4A61;
+  --th-bg: #D3E9F0;
+  --th-text: #0E1E27;
+  --th-border: #12687C;
+  --btn-dark-bg: #0D5263;
+  --btn-dark-hover: #0A4250;
 
-  --switch-bg: #DCE7EC;
-  --switch-border: #C3D0D7;
+  --switch-bg: #D3E9F0;
+  --switch-border: #AFD1DC;
   --switch-knob: #FFFFFF;
-  --switch-icon: #7A5C3E;
+  --switch-icon: #B45F13;
 }
 
 [data-theme="dark"]{
+  --graphite: #1C2A31; --graphite-deep: #131D23; --firn: #DCE7EC;
+  --hero-cols: 1.2fr 0.8fr; --hero-pad: 92px 0 112px; --hero-min: 660px; --hero-h1: clamp(32px, 3.8vw, 50px); --hero-panel-bg: transparent; --hero-panel-border: transparent; --hero-panel-shadow: none; --hero-panel-blur: 0px;
+  --btn-dark-bg: #1C2A31; --btn-dark-hover: #131D23;
   --steel: #3F6F86; --steel-deep: #2C5368; --moraine: #8A6B4E; --loess: #EEE8DB; --snow: #F7F5F0;
   --ink: #1A2329; --ink-soft: #54606A; --line: #DAD5C9; --zebra: #F7F5F0; --card-shadow: none;
   --header-bg: rgba(19,29,35,0.94);
@@ -236,7 +250,7 @@ a:focus-visible, button:focus-visible, input:focus-visible{ outline:2px solid va
 /* ---------- hero (with background image) ---------- */
 .hero{
   position:relative; isolation:isolate; overflow:hidden;
-  min-height:660px; display:flex; align-items:center; padding:92px 0 112px;
+  min-height:var(--hero-min); display:flex; align-items:center; padding:var(--hero-pad);
   background-color:var(--graphite-deep);
   background-image:var(--hero-base);
   background-size:cover; background-position:center 45%; background-repeat:no-repeat;
@@ -245,9 +259,14 @@ a:focus-visible, button:focus-visible, input:focus-visible{ outline:2px solid va
   content:""; position:absolute; inset:0; z-index:-1; background:var(--hero-overlay);
 }
 .hero > .wrap{ width:100%; }
-.hero-grid{ display:grid; grid-template-columns:1.2fr 0.8fr; gap:48px; align-items:center; }
-@media (max-width:920px){ .hero-grid{ grid-template-columns:1fr; } .hero{ min-height:0; padding:64px 0 96px; } }
-.hero h1{ color:var(--hero-title); font-size:clamp(32px, 3.8vw, 50px); line-height:1.13; margin-top:18px; }
+.hero-grid{ display:grid; grid-template-columns:var(--hero-cols); gap:48px; align-items:center; }
+.hero-panel{
+  background:var(--hero-panel-bg); border:1px solid var(--hero-panel-border); box-shadow:var(--hero-panel-shadow);
+  border-radius:14px; padding:34px 40px; backdrop-filter:blur(var(--hero-panel-blur)); -webkit-backdrop-filter:blur(var(--hero-panel-blur));
+}
+[data-theme="dark"] .hero-panel{ padding:0; border-radius:0; }
+@media (max-width:920px){ .hero-grid{ grid-template-columns:1fr; } .hero{ min-height:0; padding:48px 0 80px; } .hero-panel{ padding:30px 24px; } }
+.hero h1{ color:var(--hero-title); font-size:var(--hero-h1); line-height:1.13; margin-top:18px; }
 .hero h1 em{ color:var(--hero-em); font-style:normal; display:inline-block; }
 .hero-sub{ color:var(--hero-sub); font-size:19.5px; max-width:54ch; margin-top:22px; line-height:1.6; }
 .hero-dates{ color:var(--hero-dates); font-size:16px; font-weight:600; display:flex; gap:10px 26px; flex-wrap:wrap; margin-top:26px; }
@@ -282,8 +301,8 @@ a:focus-visible, button:focus-visible, input:focus-visible{ outline:2px solid va
 .btn-primary:hover{ background:var(--ember-hover); }
 .btn-ghost{ background:var(--ghost-bg); color:var(--ghost-color); border-color:var(--ghost-border); }
 .btn-ghost:hover{ border-color:var(--ghost-color); background:var(--ghost-hover-bg); }
-.btn-dark{ background:var(--graphite); color:#fff; }
-.btn-dark:hover{ background:var(--graphite-deep); }
+.btn-dark{ background:var(--btn-dark-bg); color:#fff; }
+.btn-dark:hover{ background:var(--btn-dark-hover); }
 
 /* ---------- sections ---------- */
 section{ padding:92px 0; }
